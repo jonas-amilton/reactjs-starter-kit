@@ -1,29 +1,12 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
-import { authApi } from '@/features/auth/api/authApi';
-import { setupAuthInterceptor } from '@/features/auth/api/setupAuthInterceptor';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { authApi } from '../api/authApi';
+import { setupAuthInterceptor } from '../api/setupAuthInterceptor';
 import type {
   AuthUser,
   LoginCredentials,
   RegisterCredentials,
-} from '@/features/auth/types/auth.types';
-
-export interface AuthContextValue {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  login: (credentials: LoginCredentials) => Promise<void>;
-  register: (credentials: RegisterCredentials) => Promise<void>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+} from '../types/auth.types';
+import { AuthContext } from './authContext';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -89,15 +72,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth(): AuthContextValue {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error('useAuth deve ser usado dentro de um AuthProvider');
-  }
-
-  return context;
 }

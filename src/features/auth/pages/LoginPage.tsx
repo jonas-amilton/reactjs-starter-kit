@@ -1,8 +1,8 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from '../hooks/useAuth';
 import { parseApiError } from '@/shared/api/parseApiError';
-import { AuthLayout } from "../components/AuthLayout";
+import { AuthLayout } from '../components/AuthLayout';
 import { Field } from '@/shared/components/Field';
 
 export function LoginPage() {

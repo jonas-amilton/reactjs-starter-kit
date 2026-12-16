@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { env } from '@/shared/config/env';
 
 interface AuthLayoutProps {
   title: string;
@@ -11,7 +12,7 @@ export function AuthLayout({ title, children }: AuthLayoutProps) {
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <p className="text-2xl font-bold tracking-tight text-slate-900">
-            {import.meta.env.VITE_APP_NAME || 'App'}
+            {env.appName}
           </p>
         </div>
 

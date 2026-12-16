@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from './contexts/AuthContext';
+import {
+  AuthGuard,
+  AuthProvider,
+  LoginPage,
+  RegisterPage,
+} from '@/features/auth';
 import { AppLayout } from './components/AppLayout';
-import { AuthGuard } from './routes/AuthGuard';
 import { HomePage } from './pages/HomePage';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
 
 function App() {
   return (
