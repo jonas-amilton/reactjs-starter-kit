@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { api } from '../api/axios';
+import { api } from '@/shared/api/axios';
 import type {
   AuthUser,
   LoginCredentials,

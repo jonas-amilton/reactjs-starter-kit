@@ -1,9 +1,8 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios';
-
-const baseURL = import.meta.env.VITE_API_URL;
+import { env } from '@/shared/config/env';
 
 export const api = axios.create({
-  baseURL,
+  baseURL: env.apiUrl,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -34,7 +33,7 @@ function redirectToLogin(): void {
 async function refreshAccessToken(): Promise<void> {
   if (!refreshPromise) {
     refreshPromise = axios
-      .post(`${baseURL}/auth/refresh`, null, {
+      .post(`${env.apiUrl}/auth/refresh`, null, {
         withCredentials: true,
         headers: { Accept: 'application/json' },
       })

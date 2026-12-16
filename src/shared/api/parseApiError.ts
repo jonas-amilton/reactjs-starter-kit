@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { ValidationErrorResponse } from '../types/api';
+import type { ValidationErrorResponse } from './types';
 
 export interface ParsedApiError {
   fieldErrors: Record<string, string[]>;
