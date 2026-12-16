@@ -1,62 +1,62 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { authApi } from '../api/authApi';
-import { setupAuthInterceptor } from '../api/setupAuthInterceptor';
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { authApi } from '../api/authApi'
+import { setupAuthInterceptor } from '../api/setupAuthInterceptor'
 import type {
   AuthUser,
   LoginCredentials,
   RegisterCredentials,
-} from '../types/auth.types';
-import { AuthContext } from './authContext';
+} from '../types/auth.types'
+import { AuthContext } from './authContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
   const handleUnauthorized = useCallback(() => {
-    setUser(null);
-  }, []);
+    setUser(null)
+  }, [])
 
   useEffect(() => {
-    return setupAuthInterceptor({ onUnauthorized: handleUnauthorized });
-  }, [handleUnauthorized]);
+    return setupAuthInterceptor({ onUnauthorized: handleUnauthorized })
+  }, [handleUnauthorized])
 
   useEffect(() => {
-    let active = true;
+    let active = true
 
     authApi
       .me()
       .then((currentUser) => {
-        if (active) setUser(currentUser);
+        if (active) setUser(currentUser)
       })
       .catch(() => {
-        if (active) setUser(null);
+        if (active) setUser(null)
       })
       .finally(() => {
-        if (active) setIsLoading(false);
-      });
+        if (active) setIsLoading(false)
+      })
 
     return () => {
-      active = false;
-    };
-  }, []);
+      active = false
+    }
+  }, [])
 
   const login = async (credentials: LoginCredentials) => {
-    const authenticatedUser = await authApi.login(credentials);
-    setUser(authenticatedUser);
-  };
+    const authenticatedUser = await authApi.login(credentials)
+    setUser(authenticatedUser)
+  }
 
   const register = async (credentials: RegisterCredentials) => {
-    const authenticatedUser = await authApi.register(credentials);
-    setUser(authenticatedUser);
-  };
+    const authenticatedUser = await authApi.register(credentials)
+    setUser(authenticatedUser)
+  }
 
   const logout = async () => {
     try {
-      await authApi.logout();
+      await authApi.logout()
     } finally {
-      setUser(null);
+      setUser(null)
     }
-  };
+  }
 
   return (
     <AuthContext.Provider
@@ -71,5 +71,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     >
       {children}
     </AuthContext.Provider>
-  );
+  )
 }

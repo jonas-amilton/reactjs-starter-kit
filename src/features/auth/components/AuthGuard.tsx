@@ -1,15 +1,15 @@
-import { Navigate, Outlet } from 'react-router-dom';
-import { PageLoader } from '@/shared/components/PageLoader';
-import { useAuth } from '../hooks/useAuth';
+import { Navigate, Outlet } from 'react-router-dom'
+import { PageLoader } from '@/shared/components/PageLoader'
+import { useAuth } from '../hooks/useAuth'
 
 export function AuthGuard({ requireAuth }: { requireAuth: boolean }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth()
 
-  if (isLoading) return <PageLoader />;
+  if (isLoading) return <PageLoader />
 
-  if (requireAuth && !isAuthenticated) return <Navigate to="/login" replace />;
+  if (requireAuth && !isAuthenticated) return <Navigate to='/login' replace />
 
-  if (!requireAuth && isAuthenticated) return <Navigate to="/" replace />;
+  if (!requireAuth && isAuthenticated) return <Navigate to='/' replace />
 
-  return <Outlet />;
+  return <Outlet />
 }

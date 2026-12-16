@@ -1,41 +1,41 @@
-import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import { useAuth } from '@/features/auth';
-import { env } from '@/shared/config/env';
+import { useState } from 'react'
+import { Link, Outlet } from 'react-router-dom'
+import { useAuth } from '@/features/auth'
+import { env } from '@/shared/config/env'
 
 export function AppLayout() {
-  const { user, logout } = useAuth();
-  const [loggingOut, setLoggingOut] = useState(false);
+  const { user, logout } = useAuth()
+  const [loggingOut, setLoggingOut] = useState(false)
 
   const handleLogout = async () => {
-    setLoggingOut(true);
+    setLoggingOut(true)
 
     try {
-      await logout();
+      await logout()
     } finally {
-      setLoggingOut(false);
+      setLoggingOut(false)
     }
-  };
+  }
 
   return (
-    <div className="min-h-dvh bg-slate-100">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
-          <Link to="/" className="text-lg font-semibold text-slate-900">
+    <div className='min-h-dvh bg-slate-100'>
+      <header className='border-b border-slate-200 bg-white'>
+        <div className='mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4'>
+          <Link to='/' className='text-lg font-semibold text-slate-900'>
             {env.appName}
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className='flex items-center gap-3'>
             {user && (
-              <span className="hidden text-sm text-slate-600 sm:inline">
+              <span className='hidden text-sm text-slate-600 sm:inline'>
                 {user.name || user.email}
               </span>
             )}
             <button
-              type="button"
+              type='button'
               onClick={handleLogout}
               disabled={loggingOut}
-              className="btn-secondary"
+              className='btn-secondary'
             >
               {loggingOut ? 'Saindo...' : 'Sair'}
             </button>
@@ -43,9 +43,9 @@ export function AppLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <main className='mx-auto w-full max-w-3xl px-4 py-8'>
         <Outlet />
       </main>
     </div>
-  );
+  )
 }

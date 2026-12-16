@@ -1,9 +1,9 @@
-import axios from 'axios';
-import type { ValidationErrorResponse } from './types';
+import axios from 'axios'
+import type { ValidationErrorResponse } from './types'
 
 export interface ParsedApiError {
-  fieldErrors: Record<string, string[]>;
-  generalError: string | null;
+  fieldErrors: Record<string, string[]>
+  generalError: string | null
 }
 
 export function parseApiError(
@@ -14,12 +14,12 @@ export function parseApiError(
     return {
       fieldErrors: {},
       generalError: 'Erro inesperado de conexão com o servidor.',
-    };
+    }
   }
 
-  const status = err.response?.status;
-  const errors = err.response?.data?.errors;
-  const message = err.response?.data?.message;
+  const status = err.response?.status
+  const errors = err.response?.data?.errors
+  const message = err.response?.data?.message
 
   switch (status) {
     case 422:
@@ -28,20 +28,22 @@ export function parseApiError(
         : {
             fieldErrors: {},
             generalError: message || 'Dados inválidos.',
-          };
+          }
 
     case 401:
       return {
         fieldErrors: {},
         generalError:
-          options?.unauthorizedMessage || message || 'E-mail ou senha inválidos.',
-      };
+          options?.unauthorizedMessage ||
+          message ||
+          'E-mail ou senha inválidos.',
+      }
 
     default:
       return {
         fieldErrors: {},
         generalError:
           options?.fallbackMessage || 'Não foi possível concluir a operação.',
-      };
+      }
   }
 }

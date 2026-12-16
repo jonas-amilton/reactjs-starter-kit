@@ -1,33 +1,33 @@
-import { useState, type SubmitEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from '../hooks/useAuth';
-import { parseApiError } from '@/shared/api/parseApiError';
-import { AuthLayout } from "../components/AuthLayout";
-import { Field } from '@/shared/components/Field';
+import { useState, type SubmitEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
+import { parseApiError } from '@/shared/api/parseApiError'
+import { AuthLayout } from '../components/AuthLayout'
+import { Field } from '@/shared/components/Field'
 
 export function RegisterPage() {
-  const { register } = useAuth();
-  const navigate = useNavigate();
+  const { register } = useAuth()
+  const navigate = useNavigate()
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [passwordConfirmation, setPasswordConfirmation] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
-  const [generalError, setGeneralError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [passwordConfirmation, setPasswordConfirmation] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
+  const [generalError, setGeneralError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
 
   const handleSubmit = async (e: SubmitEvent) => {
-    e.preventDefault();
-    setFieldErrors({});
-    setGeneralError(null);
+    e.preventDefault()
+    setFieldErrors({})
+    setGeneralError(null)
 
     if (password !== passwordConfirmation) {
-      setGeneralError("As senhas não coincidem.");
-      return;
+      setGeneralError('As senhas não coincidem.')
+      return
     }
 
-    setSubmitting(true);
+    setSubmitting(true)
 
     try {
       await register({
@@ -35,39 +35,39 @@ export function RegisterPage() {
         email,
         password,
         password_confirmation: passwordConfirmation,
-      });
+      })
 
-      navigate("/", { replace: true });
+      navigate('/', { replace: true })
     } catch (err) {
       const parsed = parseApiError(err, {
-        fallbackMessage: "Não foi possível criar a conta. Tente novamente.",
-      });
+        fallbackMessage: 'Não foi possível criar a conta. Tente novamente.',
+      })
 
-      setFieldErrors(parsed.fieldErrors);
-      setGeneralError(parsed.generalError);
+      setFieldErrors(parsed.fieldErrors)
+      setGeneralError(parsed.generalError)
     } finally {
-      setSubmitting(false);
+      setSubmitting(false)
     }
-  };
+  }
 
   return (
-    <AuthLayout title="Criar conta">
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthLayout title='Criar conta'>
+      <form onSubmit={handleSubmit} className='space-y-4'>
         {generalError && (
           <div
-            role="alert"
-            className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200"
+            role='alert'
+            className='rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200'
           >
             {generalError}
           </div>
         )}
 
-        <Field label="Nome" htmlFor="name" error={fieldErrors.name?.[0]}>
+        <Field label='Nome' htmlFor='name' error={fieldErrors.name?.[0]}>
           <input
-            id="name"
-            type="text"
-            autoComplete="name"
-            className="input"
+            id='name'
+            type='text'
+            autoComplete='name'
+            className='input'
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={255}
@@ -75,12 +75,12 @@ export function RegisterPage() {
           />
         </Field>
 
-        <Field label="E-mail" htmlFor="email" error={fieldErrors.email?.[0]}>
+        <Field label='E-mail' htmlFor='email' error={fieldErrors.email?.[0]}>
           <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            className="input"
+            id='email'
+            type='email'
+            autoComplete='email'
+            className='input'
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -88,15 +88,15 @@ export function RegisterPage() {
         </Field>
 
         <Field
-          label="Senha"
-          htmlFor="password"
+          label='Senha'
+          htmlFor='password'
           error={fieldErrors.password?.[0]}
         >
           <input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            className="input"
+            id='password'
+            type='password'
+            autoComplete='new-password'
+            className='input'
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             minLength={8}
@@ -105,15 +105,15 @@ export function RegisterPage() {
         </Field>
 
         <Field
-          label="Confirmar senha"
-          htmlFor="password_confirmation"
+          label='Confirmar senha'
+          htmlFor='password_confirmation'
           error={fieldErrors.password_confirmation?.[0]}
         >
           <input
-            id="password_confirmation"
-            type="password"
-            autoComplete="new-password"
-            className="input"
+            id='password_confirmation'
+            type='password'
+            autoComplete='new-password'
+            className='input'
             value={passwordConfirmation}
             onChange={(e) => setPasswordConfirmation(e.target.value)}
             minLength={8}
@@ -122,23 +122,23 @@ export function RegisterPage() {
         </Field>
 
         <button
-          type="submit"
-          className="btn-primary w-full"
+          type='submit'
+          className='btn-primary w-full'
           disabled={submitting}
         >
-          {submitting ? "Criando..." : "Criar conta"}
+          {submitting ? 'Criando...' : 'Criar conta'}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-slate-600">
-        Já tem conta?{" "}
+      <p className='mt-5 text-center text-sm text-slate-600'>
+        Já tem conta?{' '}
         <Link
-          to="/login"
-          className="font-semibold text-blue-600 hover:underline"
+          to='/login'
+          className='font-semibold text-blue-600 hover:underline'
         >
           Entrar
         </Link>
       </p>
     </AuthLayout>
-  );
+  )
 }
