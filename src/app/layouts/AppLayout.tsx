@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { useAuth } from '@/features/auth';
+import { env } from '@/shared/config/env';
 
 export function AppLayout() {
   const { user, logout } = useAuth();
@@ -21,7 +22,7 @@ export function AppLayout() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
           <Link to="/" className="text-lg font-semibold text-slate-900">
-            {import.meta.env.VITE_APP_NAME || 'App'}
+            {env.appName}
           </Link>
 
           <div className="flex items-center gap-3">
