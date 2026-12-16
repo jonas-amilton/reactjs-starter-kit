@@ -1,17 +1,18 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
   type ReactNode,
 } from 'react';
-import { api } from '@/shared/api/axios';
+import { authApi } from '@/features/auth/api/authApi';
+import { setupAuthInterceptor } from '@/features/auth/api/setupAuthInterceptor';
 import type {
   AuthUser,
   LoginCredentials,
-  LoginResponse,
   RegisterCredentials,
-} from '../types/auth';
+} from '@/features/auth/types/auth.types';
 
 export interface AuthContextValue {
   user: AuthUser | null;
@@ -28,13 +29,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const handleUnauthorized = useCallback(() => {
+    setUser(null);
+  }, []);
+
+  useEffect(() => {
+    return setupAuthInterceptor({ onUnauthorized: handleUnauthorized });
+  }, [handleUnauthorized]);
+
   useEffect(() => {
     let active = true;
 
-    api
-      .get<{ user: AuthUser }>('/auth/me')
-      .then(({ data }) => {
-        if (active) setUser(data.user);
+    authApi
+      .me()
+      .then((currentUser) => {
+        if (active) setUser(currentUser);
       })
       .catch(() => {
         if (active) setUser(null);
@@ -49,18 +58,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (credentials: LoginCredentials) => {
-    const { data } = await api.post<LoginResponse>('/auth/login', credentials);
-    setUser(data.user);
+    const authenticatedUser = await authApi.login(credentials);
+    setUser(authenticatedUser);
   };
 
   const register = async (credentials: RegisterCredentials) => {
-    const { data } = await api.post<LoginResponse>('/auth/register', credentials);
-    setUser(data.user);
+    const authenticatedUser = await authApi.register(credentials);
+    setUser(authenticatedUser);
   };
 
   const logout = async () => {
-    await api.post('/auth/logout');
-    setUser(null);
+    try {
+      await authApi.logout();
+    } finally {
+      setUser(null);
+    }
   };
 
   return (
